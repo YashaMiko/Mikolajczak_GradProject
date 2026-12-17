@@ -30,7 +30,7 @@ header {
     position: relative;
     width: 100%;
     height: 100vh;
-    overflow: hidden;   /* clips the image so it can't spill into <main> */
+    overflow: hidden; 
 }
 
 .vines {
@@ -202,4 +202,117 @@ header {
   /* ── Front ── */
   .card-front {
     transform: rotateY(180deg);
+  }
+
+  .WoodsNoMori {
+    font-family: fantasy;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    margin-left: 10px;
+    
+  }
+  .Aranintro {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .AranText {
+    flex: 1;
+    min-width: 0;
+  
+  .AranText p {
+    margin: 0 0 1rem;
+  }
+  
+  .AranText .story-dice {
+    margin: 1rem 0 0;
+    max-width: none;
+  }
+  
+  .Aranintro img {
+    flex: 0 0 30%;
+    width: 30%;
+    height: auto;
+    opacity: 0;
+    animation: fadeIn 5s ease-in forwards;
+  }
+  
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+/* DICE ROLLING */
+
+.story-dice {
+    all: initial;
+    display: block;
+    box-sizing: border-box;
+    --sd-ink: #14202b;
+    --sd-die: #e9e4d6;
+    --sd-gold: #d9a441;
+    --sd-text: #e9e4d6;
+    max-width: 420px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--sd-ink);
+    color: var(--sd-text);
+    border-radius: 12px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .story-dice *, .story-dice *::before, .story-dice *::after { box-sizing: border-box; }
+
+  .story-dice .sd-die {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+    padding: 0;
+    overflow: visible;
+  }
+  .story-dice .sd-body  { fill: var(--sd-die); stroke: var(--sd-ink); stroke-width: 2; stroke-linejoin: round; }
+  .story-dice .sd-edges,
+  .story-dice .sd-face  { fill: none; stroke: var(--sd-ink); stroke-width: 1.2; opacity: .55; }
+  .story-dice .sd-num   { fill: var(--sd-ink); font: 700 26px Georgia, serif; text-anchor: middle; }
+
+  .story-dice.sd-rolling .sd-die { animation: sd-tumble 1.3s cubic-bezier(.3, .6, .4, 1); }
+  @keyframes sd-tumble {
+    0%   { transform: translateY(0) rotate(0); }
+    20%  { transform: translateY(-40px) rotate(160deg); }
+    45%  { transform: translateY(0) rotate(340deg); }
+    60%  { transform: translateY(-16px) rotate(500deg); }
+    80%  { transform: translateY(0) rotate(660deg); }
+    100% { transform: translateY(0) rotate(720deg); }
+  }
+
+  .story-dice .sd-btn {
+    display: inline-block;
+    margin: 0;
+    padding: .6rem 1.6rem;
+    font: 400 1rem/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--sd-ink);
+    background: var(--sd-gold);
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .story-dice .sd-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .story-dice .sd-btn:focus-visible { outline: 3px solid var(--sd-text); outline-offset: 3px; }
+  .story-dice .sd-btn:disabled { opacity: .5; cursor: default; }
+
+  .story-dice .sd-result { min-height: 6.5rem; margin: 1.25rem 0 0; }
+  .story-dice .sd-result strong {
+    display: block;
+    margin: 0 0 .35rem;
+    color: var(--sd-gold);
+    font: 700 1.15rem/1.4 Georgia, serif;
+  }
+  .story-dice .sd-result.sd-show { animation: sd-in 1s ease-out; }
+  @keyframes sd-in { from { opacity: 0; } to { opacity: 1; } }
+
   }

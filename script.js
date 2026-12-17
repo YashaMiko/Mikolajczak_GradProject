@@ -99,3 +99,58 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+
+(function () {
+var OUTCOMES = [
+    { max: 1,  title: "Critical failure", text: "Wow... that really is a cave... I wonder if those mushrooms are edible" },
+    { max: 10,  title: "Failure",          text: "You know that this cave goes deep, there could be something dangerous lurking inside it." },
+    { max: 19,  title: "Pass",          text: "All around the continent, caves like this lead to a new region that isn't quite like the world above..." },
+    { max: 20, title: "Critical success", text: "This is one of the few entrances to the Underdark, a massive, sunless network of caves, caverns, and tunnels stretching beneath entire continents." }
+  ];
+
+  // 2. Number of sides
+  var SIDES = 20;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var randomRoll = function () { return Math.floor(Math.random() * SIDES) + 1; };
+
+  // Works for any number of .story-dice blocks on the page
+  document.querySelectorAll(".story-dice").forEach(function (root) {
+    var btn    = root.querySelector(".sd-btn");
+    var num    = root.querySelector(".sd-num");
+    var result = root.querySelector(".sd-result");
+
+    function showOutcome(roll) {
+      var outcome = OUTCOMES.find(function (o) { return roll <= o.max; });
+      result.innerHTML = "<strong>" + roll + ": " + outcome.title + "</strong>" + outcome.text;
+      result.classList.remove("sd-show");
+      void result.offsetWidth;            // restart the fade-in
+      result.classList.add("sd-show");
+    }
+
+    btn.addEventListener("click", function () {
+      var final = randomRoll();
+      result.textContent = "";
+      result.classList.remove("sd-show");
+
+      if (reduce) {                       // no animation for motion-sensitive visitors
+        num.textContent = final;
+        showOutcome(final);
+        return;
+      }
+
+      btn.disabled = true;
+      root.classList.add("sd-rolling");
+      var flicker = setInterval(function () { num.textContent = randomRoll(); }, 70);
+
+      setTimeout(function () {
+        clearInterval(flicker);
+        num.textContent = final;
+        root.classList.remove("sd-rolling");
+        btn.disabled = false;
+        showOutcome(final);
+      }, 1300);
+    });
+  });
+})();
